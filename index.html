@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso Interactivo: Introducción a la Programación y JavaScript</title>
+
+  <!-- Bootstrap 5.3 CSS vía CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <!-- Bootstrap Icons vía CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts: Inter y Fira Code para código -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Configuración tipográfica y variables personalizadas */
+    :root {
+      --js-yellow: #f7df1e;
+      --js-dark: #1e1e2e;
+      --code-bg: #181825;
+      --code-border: #313244;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    code, pre, .font-monospace {
+      font-family: 'Fira Code', monospace !important;
+    }
+
+    /* Barra de progreso de lectura fija bajo el navbar */
+    #reading-progress-container {
+      position: fixed;
+      top: 62px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      z-index: 1029;
+      background-color: transparent;
+    }
+
+    #reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0d6efd, #6610f2, #f7df1e);
+      transition: width 0.15s ease-out;
+    }
+
+    /* Estilos de Hero Section */
+    .hero-gradient {
+      background: linear-gradient(135deg, rgba(13, 110, 253, 0.08) 0%, rgba(102, 16, 242, 0.08) 50%, rgba(247, 223, 30, 0.12) 100%);
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .js-badge {
+      background-color: var(--js-yellow);
+      color: #000000;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.375rem;
+      letter-spacing: -0.5px;
+    }
+
+    /* Bloques de código estilizados */
+    .code-wrapper {
+      background-color: var(--code-bg);
+      color: #cdd6f4;
+      border-radius: 0.75rem;
+      border: 1px solid var(--code-border);
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .code-header {
+      background-color: #11111b;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--code-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #a6adc8;
+    }
+
+    .code-dots span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .code-body {
+      padding: 1rem 1.25rem;
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #e2e8f0;
+    }
+
+    /* Resaltado de sintaxis manual ligero */
+    .kw { color: #cba6f7; font-weight: 500; } /* Palabras clave */
+    .fn { color: #89b4fa; } /* Funciones */
+    .str { color: #a6e3a1; } /* Cadenas */
+    .num { color: #fab387; } /* Números */
+    .cmt { color: #6c7086; font-style: italic; } /* Comentarios */
+
+    /* Tarjetas de laboratorio interactivo */
+    .lab-card {
+      border: 2px solid var(--bs-primary-border-subtle);
+      border-radius: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lab-header {
+      background: linear-gradient(90deg, rgba(13, 110, 253, 0.12), rgba(13, 110, 253, 0.03));
+      border-bottom: 1px solid var(--bs-border-color);
+      border-top-left-radius: 0.9rem;
+      border-top-right-radius: 0.9rem;
+    }
+
+    /* Consola simulada */
+    .console-output {
+      background-color: #0f172a;
+      color: #38bdf8;
+      border-radius: 0.5rem;
+      padding: 0.85rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      min-height: 110px;
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid #1e293b;
+    }
+
+    .console-line-log { color: #e2e8f0; }
+    .console-line-warn { color: #facc15; }
+    .console-line-error { color: #f87171; }
+    .console-line-success { color: #4ade80; }
+
+    /* Resaltado de rama condicional activa */
+    .branch-box {
+      border-left: 4px solid var(--bs-secondary-color);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.375rem;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .branch-box.active-branch {
+      opacity: 1;
+      border-left-color: #198754;
+      background-color: rgba(25, 135, 84, 0.12);
+      font-weight: 600;
+      transform: translateX(4px);
+    }
+
+    /* Caja de memoria visual en Módulo 2 */
+    .memory-slot {
+      border: 2px dashed var(--bs-primary);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      background-color: rgba(13, 110, 253, 0.04);
+    }
+
+    /* Contenedor de notificaciones Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 1080;
+    }
+
+    /* Estilo del número de módulo */
+    .module-number {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100" tabindex="0">
+
+  <!-- Barra de Navegación Fija Superior -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-top bg-body-tertiary border-bottom shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#inicio">
+        <span class="js-badge">JS</span>
+        <span>Academia<span class="text-primary">Código</span></span>
+      </a>
+
+      <!-- Controles móviles: tema y botón hamburguesa -->
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button id="themeToggleBtn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 d-flex align-items-center gap-1" type="button" aria-label="Cambiar tema claro u oscuro">
+          <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
+          <span id="themeLabel" class="d-none d-sm-inline">Oscuro</span>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavContent" aria-controls="navbarNavContent" aria-expanded="false" aria-label="Abrir navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <!-- Enlaces de navegación a los módulos -->
+      <div class="collapse navbar-collapse order-lg-2" id="navbarNavContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 small fw-medium">
+          <li class="nav-item"><a class="nav-link" href="#modulo-1">1. Fundamentos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modulo-2">2. Variables</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modulo-3">3. Decisiones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modulo-4">4. Ciclos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modulo-5">5. Funciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modulo-6">6. El DOM</a></li>
+          <li class="nav-item"><a class="nav-link text-primary fw-semibold" href="#evaluacion-final"><i class="bi bi-award me-1"></i>Quiz Final</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Indicador visual de progreso del curso -->
+  <div id="reading-progress-container" role="progressbar" aria-label="Progreso de lectura del curso" aria-valuemin="0" aria-valuemax="100">
+    <div id="reading-progress-bar"></div>
+  </div>
+
+  <!-- Hero Section -->
+  <header id="inicio" class="hero-gradient py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle mb-3 small fw-semibold">
+            <i class="bi bi-stars"></i> Curso Interactivo 100% Práctico • Desde Cero
+          </div>
+          <h1 class="display-5 fw-extrabold tracking-tight mb-3">
+            Introducción a la <span class="text-primary">Programación</span> y <span class="text-decoration-underline" style="text-decoration-color: var(--js-yellow) !important; text-decoration-thickness: 5px;">JavaScript</span>
+          </h1>
+          <p class="lead text-body-secondary mb-4">
+            Aprende a pensar como programador y domina el lenguaje que da vida a la web moderna. Sin instalaciones complejas: lee analogías claras, experimenta en laboratorios en vivo y pon a prueba tus conocimientos.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#modulo-1" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
+              <i class="bi bi-play-circle-fill me-2"></i>Comenzar el Curso
+            </a>
+            <a href="#evaluacion-final" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+              <i class="bi bi-check2-square me-2"></i>Ir al Quiz Final
+            </a>
+          </div>
+
+          <!-- Indicadores rápidos del curso -->
+          <div class="row row-cols-3 g-3 mt-4 pt-3 border-top">
+            <div>
+              <div class="h4 fw-bold mb-0 text-primary">6 Módulos</div>
+              <small class="text-body-secondary">De cero a manipular el DOM</small>
+            </div>
+            <div>
+              <div class="h4 fw-bold mb-0 text-success">6 Labs</div>
+              <small class="text-body-secondary">Ejecución interactiva real</small>
+            </div>
+            <div>
+              <div class="h4 fw-bold mb-0 text-warning">1 Quiz</div>
+              <small class="text-body-secondary">Evaluación con feedback</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta visual decorativa en el Hero -->
+        <div class="col-lg-5">
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="code-dots">
+                <span style="background:#ff5f56"></span>
+                <span style="background:#ffbd2e"></span>
+                <span style="background:#27c93f"></span>
+                <strong class="ms-2">mi_primer_codigo.js</strong>
+              </div>
+              <span class="badge bg-warning text-dark">ES6+</span>
+            </div>
+            <pre class="code-body"><code><span class="cmt">// ¡Bienvenido al mundo de la programación!</span>
+<span class="kw">const</span> estudiante = <span class="str">"Futuro Desarrollador"</span>;
+<span class="kw">let</span> motivacion = <span class="num">100</span>;
+
+<span class="kw">function</span> <span class="fn">iniciarAventura</span>(nombre) {
+  <span class="kw">if</span> (motivacion >= <span class="num">100</span>) {
+    <span class="kw">return</span> <span class="str">`¡Hola ${nombre}! Estás listo para programar.`</span>;
+  }
+}
+
+console.<span class="fn">log</span>(<span class="fn">iniciarAventura</span>(estudiante));</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal del Curso -->
+  <main class="container my-5">
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 1: ¿QUÉ ES PROGRAMAR Y CÓMO FUNCIONA JAVASCRIPT?             -->
+    <!-- =================================================================== -->
+    <section id="modulo-1" class="mb-5 pb-4 border-bottom">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="module-number bg-primary text-white shadow-sm">1</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small">Módulo 01 • Conceptos Base</span>
+          <h2 class="h3 fw-bold mb-0">¿Qué es programar y cómo funciona JavaScript?</h2>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <p>
+            <strong>Programar</strong> es darle instrucciones precisas, ordenadas y sin ambigüedades a una computadora para resolver un problema. A esa secuencia ordenada de pasos la llamamos <strong>Algoritmo</strong>.
+          </p>
+
+          <div class="alert alert-info border-0 shadow-sm rounded-3">
+            <h6 class="fw-bold"><i class="bi bi-lightbulb-fill me-2"></i>Analogía de la Receta de Cocina</h6>
+            <p class="mb-0 small">
+              Imagina preparar un café: 1) Calentar agua, 2) Poner café en la taza, 3) Verter el agua caliente, 4) Revolver. Si inviertes el orden (ej. beber antes de poner el agua), el resultado falla. Las computadoras ejecutan instrucciones <strong>secuencialmente</strong>, línea por línea, de arriba hacia abajo.
+            </p>
+          </div>
+
+          <h5 class="fw-bold mt-4">¿Dónde vive y cómo trabaja JavaScript?</h5>
+          <ul class="list-group list-group-flush rounded-3 border mb-3">
+            <li class="list-group-item">
+              <i class="bi bi-cpu text-primary me-2"></i><strong>El Motor JS del Navegador:</strong> Cada navegador incluye un motor (como <em>V8</em> en Chrome/Edge o <em>SpiderMonkey</em> en Firefox) que traduce tu código JavaScript a lenguaje máquina ultrarrápido.
+            </li>
+            <li class="list-group-item">
+              <i class="bi bi-terminal text-success me-2"></i><strong>La Consola (<code>console.log</code>):</strong> Es la ventana secreta del desarrollador para imprimir mensajes, probar ideas y detectar errores sin alterar la página visual.
+            </li>
+            <li class="list-group-item">
+              <i class="bi bi-window-sidebar text-warning me-2"></i><strong>El DOM (La Página Visual):</strong> Mientras HTML es el esqueleto y CSS la ropa, JavaScript es el cerebro que mueve los elementos en pantalla.
+            </li>
+          </ul>
+
+          <!-- Bloque de código con botón Copiar -->
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span><i class="bi bi-filetype-js me-1 text-warning"></i> ejemplo_consola.js</span>
+              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-m1">
+                <i class="bi bi-clipboard me-1"></i>Copiar código
+              </button>
+            </div>
+            <pre class="code-body" id="code-m1"><code><span class="cmt">// 1. Mensaje informativo en la consola</span>
+console.<span class="fn">log</span>(<span class="str">"¡Hola Mundo desde JavaScript!"</span>);
+
+<span class="cmt">// 2. Operaciones matemáticas directas</span>
+console.<span class="fn">log</span>(<span class="str">"25 + 17 es igual a:"</span>, <span class="num">25</span> + <span class="num">17</span>);
+
+<span class="cmt">// 3. Advertencia visual para depuración</span>
+console.<span class="fn">warn</span>(<span class="str">"Recuerda guardar tus cambios."</span>);</code></pre>
+          </div>
+        </div>
+
+        <!-- Laboratorio Interactivo Módulo 1 -->
+        <div class="col-lg-6">
+          <div class="card lab-card h-100 shadow-sm">
+            <div class="card-header lab-header py-3">
+              <h5 class="card-title mb-0 fw-bold text-primary">
+                <i class="bi bi-terminal-fill me-2"></i>Lab 1: Simulador de Consola JS
+              </h5>
+              <small class="text-body-secondary">Personaliza tu mensaje y ejecútalo en el motor simulado.</small>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <div class="mb-3">
+                  <label for="m1NameInput" class="form-label small fw-semibold">Tu nombre o mensaje personalizado:</label>
+                  <input type="text" id="m1NameInput" class="form-control" value="Camila" placeholder="Escribe tu nombre..." />
+                </div>
+                <div class="mb-3">
+                  <label for="m1TypeSelect" class="form-label small fw-semibold">Método de consola a ejecutar:</label>
+                  <select id="m1TypeSelect" class="form-select">
+                    <option value="log">console.log() — Mensaje estándar</option>
+                    <option value="warn">console.warn() — Advertencia amarilla</option>
+                    <option value="error">console.error() — Error rojo</option>
+                  </select>
+                </div>
+                <div class="d-flex gap-2 mb-3">
+                  <button id="m1RunBtn" class="btn btn-primary flex-grow-1">
+                    <i class="bi bi-play-fill me-1"></i>Ejecutar Instrucción
+                  </button>
+                  <button id="m1ClearBtn" class="btn btn-outline-secondary" title="Limpiar consola">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="small fw-semibold text-body-secondary"><i class="bi bi-code-square me-1"></i>Salida de Consola:</span>
+                  <span class="badge text-bg-dark">Motor JS Listo</span>
+                </div>
+                <div id="m1Console" class="console-output" aria-live="polite">
+                  <div class="console-line-log">&gt; Sistema inicializado. Haz clic en "Ejecutar Instrucción"...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 2: VARIABLES Y TIPOS DE DATOS                                -->
+    <!-- =================================================================== -->
+    <section id="modulo-2" class="mb-5 pb-4 border-bottom">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="module-number bg-primary text-white shadow-sm">2</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small">Módulo 02 • Memoria y Datos</span>
+          <h2 class="h3 fw-bold mb-0">Variables y Tipos de Datos</h2>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <p>
+            Una <strong>variable</strong> es como una <strong>caja etiquetada en la memoria</strong> de la computadora donde guardamos información para usarla o modificarla más adelante.
+          </p>
+
+          <div class="row g-2 mb-3">
+            <div class="col-sm-6">
+              <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                <span class="badge text-bg-primary mb-1">const</span>
+                <p class="small mb-0"><strong>Constante:</strong> Una caja sellada. Su valor no puede reasignarse después de crearse. Úsala por defecto.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                <span class="badge text-bg-warning mb-1">let</span>
+                <p class="small mb-0"><strong>Variable mutable:</strong> Una caja abierta. Permite cambiar su contenido cuando el programa lo necesite.</p>
+              </div>
+            </div>
+          </div>
+
+          <h6 class="fw-bold">Principales Tipos de Datos en JavaScript:</h6>
+          <div class="table-responsive mb-3">
+            <table class="table table-sm table-bordered align-middle small">
+              <thead class="table-light">
+                <tr>
+                  <th>Tipo</th>
+                  <th>Descripción</th>
+                  <th>Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>string</code></td>
+                  <td>Texto entre comillas</td>
+                  <td><code>"Hola"</code>, <code>'JS'</code></td>
+                </tr>
+                <tr>
+                  <td><code>number</code></td>
+                  <td>Números enteros o decimales</td>
+                  <td><code>42</code>, <code>3.14</code></td>
+                </tr>
+                <tr>
+                  <td><code>boolean</code></td>
+                  <td>Verdadero o falso (lógica)</td>
+                  <td><code>true</code>, <code>false</code></td>
+                </tr>
+                <tr>
+                  <td><code>array</code></td>
+                  <td>Lista ordenada de elementos</td>
+                  <td><code>["Ana", "Luis"]</code></td>
+                </tr>
+                <tr>
+                  <td><code>object</code></td>
+                  <td>Colección clave: valor</td>
+                  <td><code>{ edad: 25 }</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span><i class="bi bi-filetype-js me-1 text-warning"></i> variables_datos.js</span>
+              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-m2">
+                <i class="bi bi-clipboard me-1"></i>Copiar código
+              </button>
+            </div>
+            <pre class="code-body" id="code-m2"><code><span class="kw">const</span> lenguaje = <span class="str">"JavaScript"</span>; <span class="cmt">// string</span>
+<span class="kw">let</span> puntaje = <span class="num">0</span>;               <span class="cmt">// number</span>
+puntaje = <span class="num">150</span>;                 <span class="cmt">// Reasignación válida con let</span>
+
+<span class="kw">const</span> estaActivo = <span class="kw">true</span>;       <span class="cmt">// boolean</span>
+<span class="kw">const</span> colores = [<span class="str">"rojo"</span>, <span class="str">"azul"</span>]; <span class="cmt">// array (lista)</span>
+<span class="kw">const</span> usuario = { nombre: <span class="str">"Sol"</span>, nivel: <span class="num">3</span> }; <span class="cmt">// object</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Laboratorio Interactivo Módulo 2 -->
+        <div class="col-lg-6">
+          <div class="card lab-card h-100 shadow-sm">
+            <div class="card-header lab-header py-3">
+              <h5 class="card-title mb-0 fw-bold text-primary">
+                <i class="bi bi-box-seam-fill me-2"></i>Lab 2: Inspector de Memoria y Tipos
+              </h5>
+              <small class="text-body-secondary">Escribe un valor o prueba los botones rápidos para ver cómo JS lo interpreta.</small>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <label for="m2ValueInput" class="form-label small fw-semibold">Valor almacenado en <code>let miCaja = ...</code></label>
+                <input type="text" id="m2ValueInput" class="form-control font-monospace mb-2" value='"Aprendiendo JS"' placeholder='Ej: 42, true, "Texto", [1,2,3], {"a":1}' />
+
+                <!-- Botones de ejemplos rápidos -->
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="small text-body-secondary me-1 align-self-center">Probar:</span>
+                  <button type="button" class="btn btn-xs btn-outline-secondary btn-sm py-0 m2-preset" data-val='"Hola Mundo"'>String</button>
+                  <button type="button" class="btn btn-xs btn-outline-secondary btn-sm py-0 m2-preset" data-val="2026">Number</button>
+                  <button type="button" class="btn btn-xs btn-outline-secondary btn-sm py-0 m2-preset" data-val="true">Boolean</button>
+                  <button type="button" class="btn btn-xs btn-outline-secondary btn-sm py-0 m2-preset" data-val='["HTML", "CSS", "JS"]'>Array</button>
+                  <button type="button" class="btn btn-xs btn-outline-secondary btn-sm py-0 m2-preset" data-val='{"curso": "JS", "progreso": 35}'>Object</button>
+                </div>
+              </div>
+
+              <!-- Visualización de la caja en memoria -->
+              <div class="memory-slot">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                  <span class="font-monospace fw-bold text-primary"><i class="bi bi-memory me-1"></i>Etiqueta: miCaja</span>
+                  <span id="m2DetectedTypeBadge" class="badge text-bg-success fs-6">string</span>
+                </div>
+                <div class="mb-2">
+                  <small class="text-body-secondary d-block">Valor interpretado en memoria:</small>
+                  <div id="m2ParsedPreview" class="font-monospace fw-semibold text-break fs-6">"Aprendiendo JS"</div>
+                </div>
+                <div class="small bg-body-secondary p-2 rounded">
+                  <strong>Explicación del motor:</strong> <span id="m2Explanation">Al estar entre comillas, JavaScript lo guarda como una cadena de texto (String).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 3: OPERADORES Y TOMA DE DECISIONES                           -->
+    <!-- =================================================================== -->
+    <section id="modulo-3" class="mb-5 pb-4 border-bottom">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="module-number bg-primary text-white shadow-sm">3</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small">Módulo 03 • Lógica Condicional</span>
+          <h2 class="h3 fw-bold mb-0">Operadores y Toma de Decisiones</h2>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <p>
+            Los programas inteligentes toman decisiones según los datos que reciben. Para ello usamos <strong>operadores de comparación</strong> (que devuelven <code>true</code> o <code>false</code>) y estructuras condicionales como <code>if / else if / else</code>.
+          </p>
+
+          <div class="row g-2 mb-3 small">
+            <div class="col-6">
+              <div class="p-2 border rounded bg-body-tertiary">
+                <strong>Comparación:</strong><br />
+                <code>===</code> Igual estricto<br />
+                <code>!==</code> Diferente estricto<br />
+                <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 border rounded bg-body-tertiary">
+                <strong>Lógicos:</strong><br />
+                <code>&amp;&amp;</code> (Y): Ambas ciertas<br />
+                <code>||</code> (O): Al menos una cierta<br />
+                <code>!</code> (NO): Invierte el valor
+              </div>
+            </div>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span><i class="bi bi-filetype-js me-1 text-warning"></i> decisiones.js</span>
+              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-m3">
+                <i class="bi bi-clipboard me-1"></i>Copiar código
+              </button>
+            </div>
+            <pre class="code-body" id="code-m3"><code><span class="kw">const</span> nota = <span class="num">85</span>;
+<span class="kw">const</span> entregoProyecto = <span class="kw">true</span>;
+
+<span class="kw">if</span> (nota >= <span class="num">90</span> &amp;&amp; entregoProyecto) {
+  console.<span class="fn">log</span>(<span class="str">"¡Excelente! Aprobado con honores."</span>);
+} <span class="kw">else if</span> (nota >= <span class="num">60</span> &amp;&amp; entregoProyecto) {
+  console.<span class="fn">log</span>(<span class="str">"¡Aprobado! Buen trabajo."</span>);
+} <span class="kw">else</span> {
+  console.<span class="fn">log</span>(<span class="str">"Necesitas reforzar o entregar el proyecto."</span>);
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Laboratorio Interactivo Módulo 3 -->
+        <div class="col-lg-6">
+          <div class="card lab-card h-100 shadow-sm">
+            <div class="card-header lab-header py-3">
+              <h5 class="card-title mb-0 fw-bold text-primary">
+                <i class="bi bi-signpost-split-fill me-2"></i>Lab 3: Simulador de Flujo Condicional
+              </h5>
+              <small class="text-body-secondary">Ajusta la nota y el estado del proyecto para ver qué camino toma el código.</small>
+            </div>
+            <div class="card-body">
+              <div class="row g-3 align-items-center mb-3">
+                <div class="col-sm-7">
+                  <label for="m3ScoreRange" class="form-label small fw-semibold mb-1">
+                    Calificación obtenida: <span id="m3ScoreDisplay" class="badge text-bg-primary fs-6">85</span> / 100
+                  </label>
+                  <input type="range" class="form-range" id="m3ScoreRange" min="0" max="100" value="85" />
+                </div>
+                <div class="col-sm-5">
+                  <div class="form-check form-switch mt-sm-3">
+                    <input class="form-check-input" type="checkbox" role="switch" id="m3ProjectCheck" checked />
+                    <label class="form-check-label small fw-semibold" for="m3ProjectCheck">Entregó proyecto</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visualización de ramas de ejecución -->
+              <div class="d-flex flex-column gap-2 font-monospace small mb-3">
+                <div id="m3Branch1" class="branch-box">
+                  if (nota >= 90 && proyecto === true) &rarr; <span class="text-success">Honores 🏆</span>
+                </div>
+                <div id="m3Branch2" class="branch-box active-branch">
+                  else if (nota >= 60 && proyecto === true) &rarr; <span class="text-primary">Aprobado ✅</span>
+                </div>
+                <div id="m3Branch3" class="branch-box">
+                  else &rarr; <span class="text-danger">No aprobado 📚</span>
+                </div>
+              </div>
+
+              <div id="m3ResultAlert" class="alert alert-success mb-0 py-2 small fw-semibold">
+                Resultado: ¡Aprobado! Cumples con la nota mínima y entregaste el proyecto.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 4: CICLOS Y REPETICIONES                                     -->
+    <!-- =================================================================== -->
+    <section id="modulo-4" class="mb-5 pb-4 border-bottom">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="module-number bg-primary text-white shadow-sm">4</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small">Módulo 04 • Automatización</span>
+          <h2 class="h3 fw-bold mb-0">Ciclos y Repeticiones (Bucles)</h2>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <p>
+            Las computadoras brillan realizando tareas repetitivas sin cansarse. Un <strong>ciclo (bucle)</strong> repite un bloque de código mientras una condición siga siendo verdadera.
+          </p>
+          <p class="small text-body-secondary">
+            El ciclo <code>for</code> tiene 3 partes clave: <strong>1) Inicio</strong> (<code>let i = 1</code>), <strong>2) Condición de parada</strong> (<code>i &lt;= 5</code>) y <strong>3) Incremento</strong> (<code>i++</code>).
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span><i class="bi bi-filetype-js me-1 text-warning"></i> ciclos_for.js</span>
+              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-m4">
+                <i class="bi bi-clipboard me-1"></i>Copiar código
+              </button>
+            </div>
+            <pre class="code-body" id="code-m4"><code><span class="cmt">// Ciclo for clásico: repite 5 veces</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++) {
+  console.<span class="fn">log</span>(<span class="str">`Vuelta número: ${i}`</span>);
+}
+
+<span class="cmt">// Recorriendo un arreglo (lista)</span>
+<span class="kw">const</span> frutas = [<span class="str">"Manzana"</span>, <span class="str">"Pera"</span>, <span class="str">"Uva"</span>];
+<span class="kw">for</span> (<span class="kw">const</span> fruta <span class="kw">of</span> frutas) {
+  console.<span class="fn">log</span>(<span class="str">"Fruta:"</span>, fruta);
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Laboratorio Interactivo Módulo 4 -->
+        <div class="col-lg-6">
+          <div class="card lab-card h-100 shadow-sm">
+            <div class="card-header lab-header py-3">
+              <h5 class="card-title mb-0 fw-bold text-primary">
+                <i class="bi bi-arrow-repeat me-2"></i>Lab 4: Iterador Paso a Paso
+              </h5>
+              <small class="text-body-secondary">Observa cómo cambia la variable contadora <code>i</code> en cada vuelta del bucle.</small>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label for="m4MultiplierInput" class="form-label small fw-semibold">Tabla del número:</label>
+                    <input type="number" id="m4MultiplierInput" class="form-control" value="7" min="1" max="20" />
+                  </div>
+                  <div class="col-6">
+                    <label for="m4MaxInput" class="form-label small fw-semibold">Iteraciones máximas:</label>
+                    <input type="number" id="m4MaxInput" class="form-control" value="5" min="2" max="10" />
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <button id="m4StepBtn" class="btn btn-primary">
+                    <i class="bi bi-skip-forward-fill me-1"></i>Siguiente Vuelta (i++)
+                  </button>
+                  <button id="m4RunAllBtn" class="btn btn-outline-primary">
+                    <i class="bi bi-fast-forward-fill me-1"></i>Ejecutar Todo
+                  </button>
+                  <button id="m4ResetBtn" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-counterclockwise"></i> Reiniciar
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-2 small">
+                  <span>Estado actual: <strong id="m4StatusText" class="text-primary">Listo para iniciar (i = 1)</strong></span>
+                  <span id="m4CounterBadge" class="badge text-bg-info">i = 1</span>
+                </div>
+                <div id="m4LoopOutput" class="console-output">
+                  <div class="console-line-log">&gt; Presiona "Siguiente Vuelta" para avanzar paso a paso...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 5: FUNCIONES                                                 -->
+    <!-- =================================================================== -->
+    <section id="modulo-5" class="mb-5 pb-4 border-bottom">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="module-number bg-primary text-white shadow-sm">5</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small">Módulo 05 • Reutilización</span>
+          <h2 class="h3 fw-bold mb-0">Funciones: Entrada &rarr; Proceso &rarr; Salida</h2>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <p>
+            Una <strong>función</strong> es una máquina reutilizable de código. Le entregas ingredientes (<strong>parámetros</strong>), realiza una tarea interna (<strong>proceso</strong>) y te devuelve un producto terminado (<code>return</code>).
+          </p>
+          <p class="small text-body-secondary">
+            En JavaScript moderno existen las <strong>funciones tradicionales</strong> y las <strong>funciones flecha (Arrow Functions <code>=&gt;</code>)</strong>, más cortas y elegantes.
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span><i class="bi bi-filetype-js me-1 text-warning"></i> funciones.js</span>
+              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-m5">
+                <i class="bi bi-clipboard me-1"></i>Copiar código
+              </button>
+            </div>
+            <pre class="code-body" id="code-m5"><code><span class="cmt">// 1. Declaración de función tradicional</span>
+<span class="kw">function</span> <span class="fn">calcularPrecioFinal</span>(precio, descuento) {
+  <span class="kw">const</span> ahorro = precio * (descuento / <span class="num">100</span>);
+  <span class="kw">return</span> precio - ahorro; <span class="cmt">// Salida</span>
+}
+
+<span class="cmt">// 2. Función flecha (Arrow Function) moderna</span>
+<span class="kw">const</span> <span class="fn">saludar</span> = (nombre) =&gt; <span class="str">`¡Hola, ${nombre.toUpperCase()}!`</span>;
+
+console.<span class="fn">log</span>(<span class="fn">calcularPrecioFinal</span>(<span class="num">100</span>, <span class="num">20</span>)); <span class="cmt">// 80</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Laboratorio Interactivo Módulo 5 -->
+        <div class="col-lg-6">
+          <div class="card lab-card h-100 shadow-sm">
+            <div class="card-header lab-header py-3">
+              <h5 class="card-title mb-0 fw-bold text-primary">
+                <i class="bi bi-gear-wide-connected me-2"></i>Lab 5: Fábrica de Funciones
+              </h5>
+              <small class="text-body-secondary">Elige una función, ingresa sus parámetros y observa el valor retornado.</small>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <div class="mb-3">
+                  <label for="m5FunctionSelect" class="form-label small fw-semibold">Selecciona la máquina (Función):</label>
+                  <select id="m5FunctionSelect" class="form-select">
+                    <option value="discount">calcularDescuento(precio, porcentaje)</option>
+                    <option value="imc">calcularIMC(pesoKg, alturaMetros)</option>
+                    <option value="slug">crearURLAmigable(titulo, anio)</option>
+                  </select>
+                </div>
+
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label id="m5Param1Label" for="m5Param1" class="form-label small fw-semibold">Parámetro 1 (precio):</label>
+                    <input type="text" id="m5Param1" class="form-control" value="120" />
+                  </div>
+                  <div class="col-6">
+                    <label id="m5Param2Label" for="m5Param2" class="form-label small fw-semibold">Parámetro 2 (porcentaje):</label>
+                    <input type="text" id="m5Param2" class="form-control" value="25" />
+                  </div>
+                </div>
+
+                <button id="m5InvokeBtn" class="btn btn-primary w-100 mb-3">
+                  <i class="bi bi-lightning-charge-fill me-1"></i>Invocar Función
+                </button>
+              </div>
+
+              <!-- Diagrama visual Entrada -> Proceso -> Salida -->
+              <div class="p-3 rounded-3 border bg-body-tertiary">
+                <div class="small text-body-secondary mb-1 font-monospace" id="m5CallSignature">
+                  Llamada: calcularDescuento(120, 25)
+                </div>
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                  <span class="fw-bold text-success"><i class="bi bi-box-arrow-right me-1"></i>return:</span>
+                  <span id="m5ReturnOutput" class="font-monospace fs-5 fw-bold text-primary">90</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 6: EL DOM Y EVENTOS                                          -->
+    <!-- =================================================================== -->
+    <section id="modulo-6" class="mb-5 pb-4 border-bottom">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="module-number bg-primary text-white shadow-sm">6</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small">Módulo 06 • Interactividad Web</span>
+          <h2 class="h3 fw-bold mb-0">El DOM y Eventos en Tiempo Real</h2>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <p>
+            Cuando el navegador carga tu HTML, construye un árbol de objetos en memoria llamado <strong>DOM (Document Object Model)</strong>. JavaScript puede leer y modificar cada etiqueta, texto o estilo en milisegundos.
+          </p>
+          <p class="small text-body-secondary">
+            Además, mediante <code>addEventListener()</code>, JavaScript escucha acciones del usuario como clics, teclas presionadas o movimientos del ratón.
+          </p>
+
+          <div class="code-wrapper">
+            <div class="code-header">
+              <span><i class="bi bi-filetype-js me-1 text-warning"></i> manipular_dom.js</span>
+              <button class="btn btn-sm btn-outline-light py-0 px-2 copy-btn" data-target="code-m6">
+                <i class="bi bi-clipboard me-1"></i>Copiar código
+              </button>
+            </div>
+            <pre class="code-body" id="code-m6"><code><span class="cmt">// 1. Seleccionar elemento del HTML</span>
+<span class="kw">const</span> titulo = document.<span class="fn">querySelector</span>(<span class="str">"#tarjeta-titulo"</span>);
+<span class="kw">const</span> boton = document.<span class="fn">getElementById</span>(<span class="str">"btn-cambiar"</span>);
+
+<span class="cmt">// 2. Escuchar evento 'click'</span>
+boton.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, () =&gt; {
+  titulo.textContent = <span class="str">"¡Texto actualizado por JS!"</span>;
+  titulo.classList.<span class="fn">add</span>(<span class="str">"text-primary"</span>);
+});</code></pre>
+          </div>
+        </div>
+
+        <!-- Laboratorio Interactivo Módulo 6 -->
+        <div class="col-lg-7">
+          <div class="card lab-card h-100 shadow-sm">
+            <div class="card-header lab-header py-3">
+              <h5 class="card-title mb-0 fw-bold text-primary">
+                <i class="bi bi-magic me-2"></i>Lab 6: Estudio de Control del DOM en Vivo
+              </h5>
+              <small class="text-body-secondary">Manipula directamente la tarjeta de vista previa usando métodos del DOM.</small>
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <!-- Panel de controles DOM -->
+                <div class="col-md-6">
+                  <div class="mb-2">
+                    <label for="m6TitleInput" class="form-label small fw-semibold mb-1">1. <code>textContent</code> del título:</label>
+                    <input type="text" id="m6TitleInput" class="form-control form-control-sm" value="Tarjeta Interactiva" />
+                  </div>
+
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1">2. <code>classList</code> (Tema de tarjeta):</label>
+                    <div class="btn-group w-100 btn-group-sm" role="group">
+                      <button type="button" class="btn btn-outline-primary m6-theme-btn active" data-theme="default">Claro</button>
+                      <button type="button" class="btn btn-outline-primary m6-theme-btn" data-theme="primary">Azul</button>
+                      <button type="button" class="btn btn-outline-primary m6-theme-btn" data-theme="dark">Oscuro</button>
+                      <button type="button" class="btn btn-outline-primary m6-theme-btn" data-theme="success">Verde</button>
+                    </div>
+                  </div>
+
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1">3. <code>createElement()</code> + <code>appendChild()</code>:</label>
+                    <div class="input-group input-group-sm">
+                      <input type="text" id="m6NewTagInput" class="form-control" placeholder="Nueva etiqueta..." value="JavaScript" />
+                      <button id="m6AddTagBtn" class="btn btn-success" type="button">
+                        <i class="bi bi-plus-lg"></i> Añadir
+                      </button>
+                    </div>
+                  </div>
+
+                  <button id="m6ResetDomBtn" class="btn btn-link btn-sm text-decoration-none p-0 mt-1">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Restaurar DOM original
+                  </button>
+                </div>
+
+                <!-- Vista previa del DOM modificado -->
+                <div class="col-md-6 d-flex align-items-center">
+                  <div id="m6PreviewCard" class="card w-100 shadow-sm border transition-all">
+                    <div class="card-body">
+                      <span class="badge text-bg-warning mb-2">Nodo DOM Vivo</span>
+                      <h5 id="m6PreviewTitle" class="card-title fw-bold">Tarjeta Interactiva</h5>
+                      <p class="card-text small">
+                        Este componente HTML está siendo controlado en tiempo real por eventos de JavaScript.
+                      </p>
+                      <div id="m6TagContainer" class="d-flex flex-wrap gap-1 pt-2 border-top">
+                        <span class="badge rounded-pill text-bg-secondary">HTML5</span>
+                        <span class="badge rounded-pill text-bg-secondary">Bootstrap</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- EVALUACIÓN FINAL: MINI-QUIZ INTERACTIVO                             -->
+    <!-- =================================================================== -->
+    <section id="evaluacion-final" class="py-3">
+      <div class="card border-primary shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-primary text-white py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <h2 class="h4 fw-bold mb-0"><i class="bi bi-trophy-fill me-2 text-warning"></i>Evaluación Final del Curso</h2>
+            <small class="opacity-75">Responde las 5 preguntas para comprobar lo que aprendiste.</small>
+          </div>
+          <span id="quizScoreBadge" class="badge bg-light text-primary fs-6 px-3 py-2 rounded-pill">
+            Progreso: 0 / 5
+          </span>
+        </div>
+
+        <div class="card-body p-4">
+          <div id="quizContainer" class="d-flex flex-column gap-4">
+            <!-- Las preguntas se renderizan dinámicamente con JavaScript -->
+          </div>
+
+          <!-- Panel de resultado final del Quiz -->
+          <div id="quizFinalResult" class="alert alert-primary mt-4 d-none rounded-3" role="alert">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <h5 id="quizFinalTitle" class="fw-bold mb-1">¡Evaluación completada!</h5>
+                <p id="quizFinalMessage" class="mb-0"></p>
+              </div>
+              <button id="quizRestartBtn" class="btn btn-primary rounded-pill px-4">
+                <i class="bi bi-arrow-repeat me-1"></i>Intentar de nuevo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="bg-body-tertiary border-top py-4 mt-5">
+    <div class="container text-center text-body-secondary small">
+      <p class="mb-1 fw-semibold text-body">AcademiaCódigo • Introducción Interactiva a la Programación y JavaScript</p>
+      <p class="mb-0">Construido con HTML5 semántico, Bootstrap 5.3 y JavaScript Vanilla.</p>
+    </div>
+  </footer>
+
+  <!-- Contenedor para notificaciones Toast (ej. al copiar código) -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Bootstrap 5.3 Bundle JS (incluye Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Lógica Interactiva Completa del Curso -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // =========================================================================
+      // 1. GESTIÓN DE TEMA CLARO / OSCURO (data-bs-theme) Y BARRA DE PROGRESO
+      // =========================================================================
+      const htmlElement = document.documentElement;
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const progressBar = document.getElementById("reading-progress-bar");
+      const progressContainer = document.getElementById("reading-progress-container");
+
+      // Función para aplicar el tema y actualizar la UI
+      function applyTheme(theme) {
+        htmlElement.setAttribute("data-bs-theme", theme);
+        if (theme === "dark") {
+          themeIcon.className = "bi bi-sun-fill text-warning";
+          themeLabel.textContent = "Claro";
+        } else {
+          themeIcon.className = "bi bi-moon-stars-fill";
+          themeLabel.textContent = "Oscuro";
+        }
+      }
+
+      // Detectar preferencia previa o del sistema
+      const savedTheme = localStorage.getItem("cursoJsTheme");
+      if (savedTheme) {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        const currentTheme = htmlElement.getAttribute("data-bs-theme");
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        localStorage.setItem("cursoJsTheme", nextTheme);
+      });
+
+      // Actualizar barra de progreso superior al hacer scroll
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = `${progress}%`;
+        progressContainer.setAttribute("aria-valuenow", Math.round(progress));
+      });
+
+      // =========================================================================
+      // 2. BOTONES DE "COPIAR CÓDIGO" CON FEEDBACK VISUAL (TOAST)
+      // =========================================================================
+      function showToast(message) {
+        const toastContainer = document.getElementById("toast-container");
+        const toastEl = document.createElement("div");
+        toastEl.className = "toast align-items-center text-bg-dark border-0 show mb-2 shadow";
+        toastEl.setAttribute("role", "alert");
+        toastEl.innerHTML = `
+          <div class="d-flex">
+            <div class="toast-body small">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Cerrar"></button>
+          </div>
+        `;
+        toastContainer.appendChild(toastEl);
+
+        toastEl.querySelector(".btn-close").addEventListener("click", () => toastEl.remove());
+        setTimeout(() => toastEl.remove(), 2600);
+      }
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-target");
+          const codeElement = document.getElementById(targetId);
+          if (!codeElement) return;
+
+          const textToCopy = codeElement.innerText;
+          // Uso seguro de textarea temporal para compatibilidad con iFrames
+          const tempTextArea = document.createElement("textarea");
+          tempTextArea.value = textToCopy;
+          document.body.appendChild(tempTextArea);
+          tempTextArea.select();
+          try {
+            document.execCommand("copy");
+            showToast("¡Código copiado al portapapeles!");
+          } catch (err) {
+            showToast("No se pudo copiar automáticamente.");
+          }
+          document.body.removeChild(tempTextArea);
+        });
+      });
+
+      // =========================================================================
+      // 3. MÓDULO 1: SIMULADOR DE CONSOLA JS
+      // =========================================================================
+      const m1NameInput = document.getElementById("m1NameInput");
+      const m1TypeSelect = document.getElementById("m1TypeSelect");
+      const m1RunBtn = document.getElementById("m1RunBtn");
+      const m1ClearBtn = document.getElementById("m1ClearBtn");
+      const m1Console = document.getElementById("m1Console");
+
+      m1RunBtn.addEventListener("click", () => {
+        const rawText = m1NameInput.value.trim() || "Mundo";
+        const method = m1TypeSelect.value;
+        const line = document.createElement("div");
+        const timestamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+        if (method === "log") {
+          line.className = "console-line-log";
+          line.textContent = `[${timestamp}] ℹ️ ¡Hola, ${rawText}! Bienvenido a JavaScript.`;
+        } else if (method === "warn") {
+          line.className = "console-line-warn";
+          line.textContent = `[${timestamp}] ⚠️ ADVERTENCIA: Revisando datos de "${rawText}".`;
+        } else {
+          line.className = "console-line-error";
+          line.textContent = `[${timestamp}] ❌ ERROR SIMULADO: Fallo controlado en "${rawText}".`;
+        }
+
+        m1Console.appendChild(line);
+        m1Console.scrollTop = m1Console.scrollHeight;
+      });
+
+      m1ClearBtn.addEventListener("click", () => {
+        m1Console.innerHTML = '<div class="console-line-log">&gt; Consola limpia.</div>';
+      });
+
+      // =========================================================================
+      // 4. MÓDULO 2: INSPECTOR DE VARIABLES Y TIPOS DE DATOS
+      // =========================================================================
+      const m2ValueInput = document.getElementById("m2ValueInput");
+      const m2DetectedTypeBadge = document.getElementById("m2DetectedTypeBadge");
+      const m2ParsedPreview = document.getElementById("m2ParsedPreview");
+      const m2Explanation = document.getElementById("m2Explanation");
+
+      function inspectInputValue(raw) {
+        const trimmed = raw.trim();
+
+        if (trimmed === "") {
+          m2DetectedTypeBadge.textContent = "undefined";
+          m2DetectedTypeBadge.className = "badge text-bg-secondary fs-6";
+          m2ParsedPreview.textContent = "undefined";
+          m2Explanation.textContent = "La caja existe en memoria, pero aún no tiene ningún valor asignado.";
+          return;
+        }
+
+        if (trimmed === "null") {
+          m2DetectedTypeBadge.textContent = "null";
+          m2DetectedTypeBadge.className = "badge text-bg-secondary fs-6";
+          m2ParsedPreview.textContent = "null";
+          m2Explanation.textContent = "Representa una ausencia intencional de valor.";
+          return;
+        }
+
+        if (trimmed === "true" || trimmed === "false") {
+          m2DetectedTypeBadge.textContent = "boolean";
+          m2DetectedTypeBadge.className = "badge text-bg-warning text-dark fs-6";
+          m2ParsedPreview.textContent = trimmed;
+          m2Explanation.textContent = "Valor lógico binario: solo puede ser verdadero (true) o falso (false).";
+          return;
+        }
+
+        if (!isNaN(Number(trimmed)) && trimmed !== "") {
+          m2DetectedTypeBadge.textContent = "number";
+          m2DetectedTypeBadge.className = "badge text-bg-primary fs-6";
+          m2ParsedPreview.textContent = Number(trimmed);
+          m2Explanation.textContent = "Dato numérico. Puedes sumar, restar, multiplicar o comparar con él.";
+          return;
+        }
+
+        // Intentar analizar JSON para Arrays y Objects
+        if ((trimmed.startsWith("[") && trimmed.endsWith("]")) || (trimmed.startsWith("{") && trimmed.endsWith("}"))) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (Array.isArray(parsed)) {
+              m2DetectedTypeBadge.textContent = "array (lista)";
+              m2DetectedTypeBadge.className = "badge text-bg-info text-dark fs-6";
+              m2ParsedPreview.textContent = `Array(${parsed.length}) -> ${JSON.stringify(parsed)}`;
+              m2Explanation.textContent = `Es una lista ordenada con ${parsed.length} elemento(s). Se accede por índice (0, 1, 2...).`;
+              return;
+            } else if (typeof parsed === "object" && parsed !== null) {
+              const keys = Object.keys(parsed);
+              m2DetectedTypeBadge.textContent = "object";
+              m2DetectedTypeBadge.className = "badge text-bg-dark fs-6";
+              m2ParsedPreview.textContent = JSON.stringify(parsed);
+              m2Explanation.textContent = `Objeto con propiedades clave-valor: [${keys.join(", ") || "vacío"}].`;
+              return;
+            }
+          } catch (e) {
+            // Si no es JSON válido, continúa a string
+          }
+        }
+
+        // Por defecto se trata como cadena de texto (String)
+        const cleanString = trimmed.replace(/^["']|["']$/g, "");
+        m2DetectedTypeBadge.textContent = "string";
+        m2DetectedTypeBadge.className = "badge text-bg-success fs-6";
+        m2ParsedPreview.textContent = `"${cleanString}"`;
+        m2Explanation.textContent = `Cadena de texto (String) de ${cleanString.length} caracteres.`;
+      }
+
+      m2ValueInput.addEventListener("input", (e) => inspectInputValue(e.target.value));
+
+      document.querySelectorAll(".m2-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-val");
+          m2ValueInput.value = val;
+          inspectInputValue(val);
+        });
+      });
+
+      // =========================================================================
+      // 5. MÓDULO 3: SIMULADOR DE CONDICIONALES IF / ELSE IF / ELSE
+      // =========================================================================
+      const m3ScoreRange = document.getElementById("m3ScoreRange");
+      const m3ScoreDisplay = document.getElementById("m3ScoreDisplay");
+      const m3ProjectCheck = document.getElementById("m3ProjectCheck");
+      const m3Branch1 = document.getElementById("m3Branch1");
+      const m3Branch2 = document.getElementById("m3Branch2");
+      const m3Branch3 = document.getElementById("m3Branch3");
+      const m3ResultAlert = document.getElementById("m3ResultAlert");
+
+      function evaluateConditionals() {
+        const score = Number(m3ScoreRange.value);
+        const hasProject = m3ProjectCheck.checked;
+        m3ScoreDisplay.textContent = score;
+
+        // Reiniciar clases activas
+        [m3Branch1, m3Branch2, m3Branch3].forEach((b) => b.classList.remove("active-branch"));
+
+        if (score >= 90 && hasProject) {
+          m3Branch1.classList.add("active-branch");
+          m3ResultAlert.className = "alert alert-success mb-0 py-2 small fw-semibold";
+          m3ResultAlert.textContent = `Resultado: ¡Aprobado con Honores! (${score} pts + proyecto entregado).`;
+        } else if (score >= 60 && hasProject) {
+          m3Branch2.classList.add("active-branch");
+          m3ResultAlert.className = "alert alert-primary mb-0 py-2 small fw-semibold";
+          m3ResultAlert.textContent = `Resultado: ¡Aprobado! Cumples con la nota mínima (${score} pts) y el proyecto.`;
+        } else {
+          m3Branch3.classList.add("active-branch");
+          m3ResultAlert.className = "alert alert-danger mb-0 py-2 small fw-semibold";
+          const reason = !hasProject ? "falta entregar el proyecto" : `tu nota (${score}) es menor a 60`;
+          m3ResultAlert.textContent = `Resultado: No aprobado porque ${reason}.`;
+        }
+      }
+
+      m3ScoreRange.addEventListener("input", evaluateConditionals);
+      m3ProjectCheck.addEventListener("change", evaluateConditionals);
+
+      // =========================================================================
+      // 6. MÓDULO 4: ITERADOR DE CICLOS PASO A PASO
+      // =========================================================================
+      const m4MultiplierInput = document.getElementById("m4MultiplierInput");
+      const m4MaxInput = document.getElementById("m4MaxInput");
+      const m4StepBtn = document.getElementById("m4StepBtn");
+      const m4RunAllBtn = document.getElementById("m4RunAllBtn");
+      const m4ResetBtn = document.getElementById("m4ResetBtn");
+      const m4StatusText = document.getElementById("m4StatusText");
+      const m4CounterBadge = document.getElementById("m4CounterBadge");
+      const m4LoopOutput = document.getElementById("m4LoopOutput");
+
+      let currentIteration = 1;
+
+      function resetLoopLab() {
+        currentIteration = 1;
+        m4CounterBadge.textContent = "i = 1";
+        m4StatusText.textContent = "Listo para iniciar (i = 1)";
+        m4StepBtn.disabled = false;
+        m4LoopOutput.innerHTML = '<div class="console-line-log">&gt; Presiona "Siguiente Vuelta" para avanzar paso a paso...</div>';
+      }
+
+      function executeSingleLoopStep() {
+        const multiplier = Number(m4MultiplierInput.value) || 7;
+        const maxSteps = Math.min(10, Math.max(2, Number(m4MaxInput.value) || 5));
+
+        if (currentIteration === 1) {
+          m4LoopOutput.innerHTML = "";
+        }
+
+        if (currentIteration <= maxSteps) {
+          const product = multiplier * currentIteration;
+          const row = document.createElement("div");
+          row.className = "console-line-success";
+          row.textContent = `Vuelta [i = ${currentIteration}]: ${multiplier} × ${currentIteration} = ${product}`;
+          m4LoopOutput.appendChild(row);
+          m4LoopOutput.scrollTop = m4LoopOutput.scrollHeight;
+
+          currentIteration++;
+          if (currentIteration <= maxSteps) {
+            m4CounterBadge.textContent = `i = ${currentIteration}`;
+            m4StatusText.textContent = `Condición (${currentIteration} <= ${maxSteps}) es true`;
+          } else {
+            m4CounterBadge.textContent = `i = ${currentIteration} (Fin)`;
+            m4StatusText.textContent = `Condición (${currentIteration} <= ${maxSteps}) es false -> Ciclo terminado`;
+            m4StepBtn.disabled = true;
+            const endRow = document.createElement("div");
+            endRow.className = "console-line-warn";
+            endRow.textContent = `> Bucle finalizado tras ${maxSteps} repeticiones.`;
+            m4LoopOutput.appendChild(endRow);
+          }
+        }
+      }
+
+      m4StepBtn.addEventListener("click", executeSingleLoopStep);
+
+      m4RunAllBtn.addEventListener("click", () => {
+        resetLoopLab();
+        const maxSteps = Math.min(10, Math.max(2, Number(m4MaxInput.value) || 5));
+        for (let step = 1; step <= maxSteps; step++) {
+          executeSingleLoopStep();
+        }
+      });
+
+      m4ResetBtn.addEventListener("click", resetLoopLab);
+      m4MultiplierInput.addEventListener("change", resetLoopLab);
+      m4MaxInput.addEventListener("change", resetLoopLab);
+
+      // =========================================================================
+      // 7. MÓDULO 5: FÁBRICA DE FUNCIONES
+      // =========================================================================
+      const m5FunctionSelect = document.getElementById("m5FunctionSelect");
+      const m5Param1Label = document.getElementById("m5Param1Label");
+      const m5Param2Label = document.getElementById("m5Param2Label");
+      const m5Param1 = document.getElementById("m5Param1");
+      const m5Param2 = document.getElementById("m5Param2");
+      const m5InvokeBtn = document.getElementById("m5InvokeBtn");
+      const m5CallSignature = document.getElementById("m5CallSignature");
+      const m5ReturnOutput = document.getElementById("m5ReturnOutput");
+
+      function updateFunctionPreset() {
+        const selected = m5FunctionSelect.value;
+        if (selected === "discount") {
+          m5Param1Label.textContent = "Parámetro 1 (precio):";
+          m5Param2Label.textContent = "Parámetro 2 (porcentaje %):";
+          m5Param1.value = "120";
+          m5Param2.value = "25";
+        } else if (selected === "imc") {
+          m5Param1Label.textContent = "Parámetro 1 (peso en kg):";
+          m5Param2Label.textContent = "Parámetro 2 (altura en m):";
+          m5Param1.value = "70";
+          m5Param2.value = "1.75";
+        } else {
+          m5Param1Label.textContent = "Parámetro 1 (título):";
+          m5Param2Label.textContent = "Parámetro 2 (año):";
+          m5Param1.value = "Aprende JavaScript";
+          m5Param2.value = "2026";
+        }
+        invokeSelectedFunction();
+      }
+
+      function invokeSelectedFunction() {
+        const selected = m5FunctionSelect.value;
+        const p1 = m5Param1.value;
+        const p2 = m5Param2.value;
+
+        if (selected === "discount") {
+          const price = parseFloat(p1) || 0;
+          const pct = parseFloat(p2) || 0;
+          const finalPrice = (price - (price * pct) / 100).toFixed(2);
+          m5CallSignature.textContent = `Llamada: calcularDescuento(${price}, ${pct})`;
+          m5ReturnOutput.textContent = `$${finalPrice}`;
+        } else if (selected === "imc") {
+          const weight = parseFloat(p1) || 70;
+          const height = parseFloat(p2) || 1.75;
+          const imc = height > 0 ? (weight / (height * height)).toFixed(1) : "Error";
+          m5CallSignature.textContent = `Llamada: calcularIMC(${weight}, ${height})`;
+          m5ReturnOutput.textContent = `${imc} kg/m²`;
+        } else {
+          const cleanSlug = p1
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9\s-]/g, "")
+            .replace(/\s+/g, "-");
+          const resultUrl = `/${cleanSlug || "articulo"}-${p2}`;
+          m5CallSignature.textContent = `Llamada: crearURLAmigable("${p1}", ${p2})`;
+          m5ReturnOutput.textContent = `"${resultUrl}"`;
+        }
+      }
+
+      m5FunctionSelect.addEventListener("change", updateFunctionPreset);
+      m5InvokeBtn.addEventListener("click", invokeSelectedFunction);
+
+      // =========================================================================
+      // 8. MÓDULO 6: MANIPULACIÓN DEL DOM EN VIVO
+      // =========================================================================
+      const m6TitleInput = document.getElementById("m6TitleInput");
+      const m6PreviewTitle = document.getElementById("m6PreviewTitle");
+      const m6PreviewCard = document.getElementById("m6PreviewCard");
+      const m6NewTagInput = document.getElementById("m6NewTagInput");
+      const m6AddTagBtn = document.getElementById("m6AddTagBtn");
+      const m6TagContainer = document.getElementById("m6TagContainer");
+      const m6ResetDomBtn = document.getElementById("m6ResetDomBtn");
+      const m6ThemeBtns = document.querySelectorAll(".m6-theme-btn");
+
+      m6TitleInput.addEventListener("input", (e) => {
+        m6PreviewTitle.textContent = e.target.value || "Sin título";
+      });
+
+      m6ThemeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          m6ThemeBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const theme = btn.getAttribute("data-theme");
+          m6PreviewCard.className = "card w-100 shadow-sm border";
+          if (theme === "primary") {
+            m6PreviewCard.classList.add("text-bg-primary");
+          } else if (theme === "dark") {
+            m6PreviewCard.classList.add("text-bg-dark");
+          } else if (theme === "success") {
+            m6PreviewCard.classList.add("text-bg-success");
+          }
+        });
+      });
+
+      m6AddTagBtn.addEventListener("click", () => {
+        const tagText = m6NewTagInput.value.trim();
+        if (!tagText) return;
+
+        const newBadge = document.createElement("span");
+        newBadge.className = "badge rounded-pill text-bg-info text-dark";
+        newBadge.textContent = tagText;
+        m6TagContainer.appendChild(newBadge);
+        m6NewTagInput.value = "";
+      });
+
+      m6ResetDomBtn.addEventListener("click", () => {
+        m6TitleInput.value = "Tarjeta Interactiva";
+        m6PreviewTitle.textContent = "Tarjeta Interactiva";
+        m6PreviewCard.className = "card w-100 shadow-sm border";
+        m6ThemeBtns.forEach((b, idx) => b.classList.toggle("active", idx === 0));
+        m6TagContainer.innerHTML = `
+          <span class="badge rounded-pill text-bg-secondary">HTML5</span>
+          <span class="badge rounded-pill text-bg-secondary">Bootstrap</span>
+        `;
+      });
+
+      // =========================================================================
+      // 9. EVALUACIÓN FINAL: MINI-QUIZ INTERACTIVO DE 5 PREGUNTAS
+      // =========================================================================
+      const quizData = [
+        {
+          question: "1. ¿Cuál es la diferencia principal entre declarar una variable con 'const' y con 'let'?",
+          options: [
+            "'const' solo guarda números y 'let' solo guarda texto.",
+            "'const' impide reasignar un nuevo valor a la variable, mientras que 'let' sí lo permite.",
+            "'let' es más rápido que 'const' en los navegadores modernos."
+          ],
+          correctIndex: 1,
+          explanation: "'const' crea una referencia constante que no puede reasignarse; 'let' permite cambiar su valor durante la ejecución."
+        },
+        {
+          question: "2. ¿Qué tipo de dato representa la expresión: [\"Rojo\", \"Verde\", \"Azul\"]?",
+          options: [
+            "Un Array (arreglo o lista ordenada).",
+            "Un Boolean.",
+            "Una Función flecha."
+          ],
+          correctIndex: 0,
+          explanation: "Los corchetes [] definen un Array, ideal para almacenar múltiples elementos ordenados en una sola variable."
+        },
+        {
+          question: "3. En una condición 'if (edad >= 18 && tieneEntrada)', ¿cuándo se ejecuta el bloque?",
+          options: [
+            "Cuando al menos una de las dos condiciones sea verdadera.",
+            "Nunca, porque '&&' es un error de sintaxis.",
+            "Únicamente cuando ambas condiciones sean verdaderas al mismo tiempo."
+          ],
+          correctIndex: 2,
+          explanation: "El operador lógico AND (&&) exige que tanto el lado izquierdo como el derecho evalúen a true."
+        },
+        {
+          question: "4. ¿Para qué sirve la palabra clave 'return' dentro de una función?",
+          options: [
+            "Para reiniciar toda la página web.",
+            "Para devolver un resultado hacia quien invocó la función y finalizar su ejecución.",
+            "Para imprimir un mensaje rojo en la consola."
+          ],
+          correctIndex: 1,
+          explanation: "'return' entrega el producto final de la función para que pueda guardarse en una variable o mostrarse en pantalla."
+        },
+        {
+          question: "5. ¿Qué método de JavaScript permite escuchar cuando un usuario hace clic en un botón del DOM?",
+          options: [
+            "boton.addEventListener('click', ...)",
+            "console.log('click')",
+            "document.createElement('click')"
+          ],
+          correctIndex: 0,
+          explanation: "addEventListener('click', funcion) registra un oyente que reacciona cada vez que el usuario pulsa el elemento."
+        }
+      ];
+
+      const quizContainer = document.getElementById("quizContainer");
+      const quizScoreBadge = document.getElementById("quizScoreBadge");
+      const quizFinalResult = document.getElementById("quizFinalResult");
+      const quizFinalTitle = document.getElementById("quizFinalTitle");
+      const quizFinalMessage = document.getElementById("quizFinalMessage");
+      const quizRestartBtn = document.getElementById("quizRestartBtn");
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      function renderQuiz() {
+        quizContainer.innerHTML = "";
+        answeredCount = 0;
+        correctCount = 0;
+        quizScoreBadge.textContent = "Progreso: 0 / 5";
+        quizFinalResult.classList.add("d-none");
+
+        quizData.forEach((item, qIndex) => {
+          const card = document.createElement("div");
+          card.className = "p-3 border rounded-3 bg-body-tertiary";
+
+          const optionsHtml = item.options
+            .map(
+              (opt, oIndex) => `
+              <button type="button" class="btn btn-outline-secondary text-start quiz-opt-btn" data-q="${qIndex}" data-o="${oIndex}">
+                <span class="badge bg-secondary-subtle text-body me-2">${String.fromCharCode(65 + oIndex)}</span>${opt}
+              </button>
+            `
+            )
+            .join("");
+
+          card.innerHTML = `
+            <h6 class="fw-bold mb-3">${item.question}</h6>
+            <div class="d-grid gap-2 mb-2" id="quiz-options-${qIndex}">
+              ${optionsHtml}
+            </div>
+            <div id="quiz-feedback-${qIndex}" class="small mt-2 d-none p-2 rounded"></div>
+          `;
+
+          quizContainer.appendChild(card);
+        });
+
+        // Asignar eventos a los botones de respuesta
+        document.querySelectorAll(".quiz-opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qIdx = Number(btn.getAttribute("data-q"));
+            const oIdx = Number(btn.getAttribute("data-o"));
+            handleQuizAnswer(qIdx, oIdx);
+          });
+        });
+      }
+
+      function handleQuizAnswer(qIndex, selectedIndex) {
+        const optionsWrapper = document.getElementById(`quiz-options-${qIndex}`);
+        const buttons = optionsWrapper.querySelectorAll("button");
+
+        // Evitar responder dos veces la misma pregunta
+        if (buttons[0].disabled) return;
+
+        const item = quizData[qIndex];
+        const isCorrect = selectedIndex === item.correctIndex;
+        const feedbackEl = document.getElementById(`quiz-feedback-${qIndex}`);
+
+        buttons.forEach((b, idx) => {
+          b.disabled = true;
+          b.classList.remove("btn-outline-secondary");
+          if (idx === item.correctIndex) {
+            b.classList.add("btn-success");
+          } else if (idx === selectedIndex && !isCorrect) {
+            b.classList.add("btn-danger");
+          } else {
+            b.classList.add("btn-outline-secondary", "opacity-50");
+          }
+        });
+
+        answeredCount++;
+        if (isCorrect) {
+          correctCount++;
+          feedbackEl.className = "small mt-2 p-2 rounded bg-success-subtle text-success-emphasis";
+          feedbackEl.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i><strong>¡Correcto!</strong> ${item.explanation}`;
+        } else {
+          feedbackEl.className = "small mt-2 p-2 rounded bg-danger-subtle text-danger-emphasis";
+          feedbackEl.innerHTML = `<i class="bi bi-x-circle-fill me-1"></i><strong>Incorrecto.</strong> ${item.explanation}`;
+        }
+
+        quizScoreBadge.textContent = `Progreso: ${answeredCount} / 5 (${correctCount} aciertos)`;
+
+        if (answeredCount === quizData.length) {
+          quizFinalResult.classList.remove("d-none");
+          if (correctCount >= 4) {
+            quizFinalResult.className = "alert alert-success mt-4 rounded-3";
+            quizFinalTitle.textContent = `🎉 ¡Excelente resultado! Obtuviste ${correctCount} de 5 aciertos.`;
+            quizFinalMessage.textContent = "Dominas los fundamentos esenciales de la programación y JavaScript.";
+          } else {
+            quizFinalResult.className = "alert alert-warning mt-4 rounded-3";
+            quizFinalTitle.textContent = `📚 Obtuviste ${correctCount} de 5 aciertos.`;
+            quizFinalMessage.textContent = "Te recomendamos repasar los módulos anteriores y volver a intentarlo.";
+          }
+        }
+      }
+
+      quizRestartBtn.addEventListener("click", renderQuiz);
+
+      // Inicializar el Quiz al cargar
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
